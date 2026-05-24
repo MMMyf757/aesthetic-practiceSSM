@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#17130f" />
+    <title>审美感知训练</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-copy">
+          <p class="kicker">Aesthetic Quest</p>
+          <h1>审美感知训练</h1>
+        </div>
+        <button class="icon-button" id="installBtn" type="button" title="安装到桌面" hidden>＋</button>
+      </header>
+
+      <nav class="tabs" aria-label="主要视图">
+        <button class="tab is-active" data-view="practice" type="button">关卡</button>
+        <button class="tab" data-view="journal" type="button">档案</button>
+        <button class="tab" data-view="review" type="button">图谱</button>
+        <button class="tab" data-view="settings" type="button">设置</button>
+      </nav>
+
+      <section class="view is-active" id="practiceView">
+        <div class="hud">
+          <div class="hud-card">
+            <span>Level</span>
+            <strong id="levelCount">1</strong>
+          </div>
+          <div class="hud-card wide">
+            <div class="hud-line">
+              <span id="todayStatus">今日未完成</span>
+              <b id="xpText">0 XP</b>
+            </div>
+            <div class="xp-track"><i id="xpBar"></i></div>
+          </div>
+          <div class="hud-card">
+            <span>Streak</span>
+            <strong><span id="streakCount">0</span>d</strong>
+          </div>
+        </div>
+
+        <article class="quest-board">
+          <div class="image-stage">
+            <img id="artImage" alt="" />
+            <div class="image-scrim"></div>
+            <div class="image-meta">
+              <span id="artType"></span>
+              <span id="artIndex"></span>
+            </div>
+            <div class="image-title">
+              <p>今日关卡</p>
+              <h2 id="artTitle"></h2>
+              <span id="artNote"></span>
+            </div>
+          </div>
+
+          <form id="reflectionForm" class="quest-panel">
+            <div class="quest-progress">
+              <span id="stepLabel">Quest 1/4</span>
+              <div class="step-dots" aria-hidden="true">
+                <i class="is-active"></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+            </div>
+
+            <div class="question-stack">
+              <section class="question-card is-active" data-step="0">
+                <span class="prompt-number">01</span>
+                <label>
+                  第一眼，你被哪里拉住？
+                  <textarea name="firstLook" rows="4" required></textarea>
+                </label>
+              </section>
+
+              <section class="question-card" data-step="1">
+                <span class="prompt-number">02</span>
+                <label>
+                  身体先有什么反应？
+                  <textarea name="mood" rows="4" required></textarea>
+                </label>
+              </section>
+
+              <section class="question-card" data-step="2">
+                <span class="prompt-number">03</span>
+                <label>
+                  好在哪里，或者你抗拒哪里？
+                  <textarea name="judgement" rows="5" required></textarea>
+                </label>
+              </section>
+
+              <section class="question-card" data-step="3">
+                <span class="prompt-number">04</span>
+                <label>
+                  给它取 3 个私人标签
+                  <input name="keywords" required />
+                </label>
+
+                <div class="rating-row" aria-label="喜欢程度">
+                  <span>喜欢程度</span>
+                  <div class="rating-buttons">
+                    <button type="button" data-rating="1">1</button>
+                    <button type="button" data-rating="2">2</button>
+                    <button type="button" data-rating="3" class="is-selected">3</button>
+                    <button type="button" data-rating="4">4</button>
+                    <button type="button" data-rating="5">5</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="actions">
+              <button class="secondary" id="skipBtn" type="button">换一张</button>
+              <button class="secondary" id="backStepBtn" type="button">上一步</button>
+              <button class="primary" id="nextStepBtn" type="button">继续</button>
+              <button class="primary" id="saveBtn" type="submit" hidden>完成关卡</button>
+            </div>
+          </form>
+        </article>
+
+        <section class="result-panel" id="resultPanel" hidden>
+          <div class="result-badge">Quest Clear</div>
+          <h2>今日审美句子</h2>
+          <p id="dailySentence"></p>
+          <div class="reward-grid">
+            <div><span>表达经验</span><strong id="earnedXp">+0 XP</strong></div>
+            <div><span>强化技能</span><strong id="skillGain">感知</strong></div>
+            <div><span>总记录</span><strong id="totalCount">0</strong></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="journalView">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Archive</p>
+            <h2>我的反应档案</h2>
+          </div>
+          <button class="secondary compact" id="exportBtn" type="button">导出</button>
+        </div>
+        <div id="entriesList" class="entries-list"></div>
+      </section>
+
+      <section class="view" id="reviewView">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Skill Map</p>
+            <h2>本周审美图谱</h2>
+          </div>
+        </div>
+        <div class="review-panel" id="reviewContent"></div>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Local Data</p>
+            <h2>设置与数据</h2>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <article class="setting-card">
+            <h3>手机安装</h3>
+            <p>部署到 HTTPS 地址后，iPhone 用 Safari 分享菜单添加到主屏幕，Android 用 Chrome 安装应用。</p>
+          </article>
+          <article class="setting-card">
+            <h3>本地记录</h3>
+            <p>当前版本不需要账号，所有回答保存在这台设备的浏览器里。换手机前先导出，再在新设备导入。</p>
+            <div class="button-row">
+              <button class="secondary compact" id="copyDataBtn" type="button">复制备份</button>
+              <button class="secondary compact" id="importBtn" type="button">导入</button>
+              <input id="importFile" type="file" accept="application/json" hidden />
+            </div>
+          </article>
+          <article class="setting-card">
+            <h3>提醒</h3>
+            <p>纯 PWA 不能保证每天准时叫醒你。最稳的第一版是部署后配合系统日历提醒，后续再接推送服务。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <template id="entryTemplate">
+      <article class="entry">
+        <img alt="" />
+        <div>
+          <time></time>
+          <h3></h3>
+          <p></p>
+          <div class="chips"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js?v=8"></script>
+  </body>
+</html>

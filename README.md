@@ -11,6 +11,18 @@
 - 复制备份与导入备份
 - 支持部署为 HTTPS 后添加到手机主屏幕
 
+## GitHub Pages
+
+This repository is a static site. GitHub Pages can publish it directly from the `main` branch root:
+
+1. Open repository Settings.
+2. Go to Pages.
+3. Set Source to `Deploy from a branch`.
+4. Select branch `main` and folder `/ (root)`.
+5. Save, then visit `https://mmmyf757.github.io/aesthetic-practiceSSM/`.
+
+The PWA uses relative URLs so it works under the `/aesthetic-practiceSSM/` project path.
+
 ## 本地预览
 
 当前目录是静态站点。可以用任意静态服务器打开，例如：

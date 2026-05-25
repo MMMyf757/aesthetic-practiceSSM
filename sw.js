@@ -1,8 +1,18 @@
-const cacheName = "aesthetic-practice-v8";
-const assets = ["./", "./index.html", "./styles.css?v=4", "./app.js?v=8", "./manifest.webmanifest", "./icon.svg"];
+const cacheName = "aesthetic-practice-v9";
+const assets = [
+  "./",
+  "./index.html",
+  "./styles.css?v=4",
+  "./app.js?v=8",
+  "./manifest.webmanifest",
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(assets)));
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -11,8 +21,25 @@ self.addEventListener("activate", (event) => {
       .keys()
       .then((keys) => Promise.all(keys.filter((key) => key !== cacheName).map((key) => caches.delete(key)))),
   );
+  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
-  event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request)));
+  if (event.request.method !== "GET") return;
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+
+      return fetch(event.request).then((response) => {
+        if (!response || response.status !== 200 || response.type !== "basic") {
+          return response;
+        }
+
+        const copy = response.clone();
+        caches.open(cacheName).then((cache) => cache.put(event.request, copy));
+        return response;
+      });
+    }),
+  );
 });
